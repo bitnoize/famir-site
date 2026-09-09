@@ -1,15 +1,18 @@
-import tailwindcss from 'eleventy-plugin-tailwindcss-4'
-//import eleventyNavigationPlugin from '@11ty/eleventy-navigation'
+import eleventyNavigationPlugin from '@11ty/eleventy-navigation'
+import { EleventyHtmlBasePlugin } from '@11ty/eleventy'
 
 export default (eleventyConfig) => {
-  //eleventyConfig.addPlugin(eleventyNavigationPlugin)
+  eleventyConfig.addPlugin(EleventyHtmlBasePlugin)
+  eleventyConfig.addPlugin(eleventyNavigationPlugin)
 
-  eleventyConfig.addPlugin(tailwindcss, {
-    input: 'styles/main.css',
+  eleventyConfig.addPassthroughCopy({
+    'node_modules/@anyblades/blades/css/blades.css': 'styles/blades.css'
   })
 
-  eleventyConfig.addPassthroughCopy("src/favicon.ico")
-  eleventyConfig.addPassthroughCopy("src/robots.txt")
+  eleventyConfig.addPassthroughCopy('src/styles')
+  eleventyConfig.addPassthroughCopy('src/images')
+  eleventyConfig.addPassthroughCopy('src/favicon.ico')
+  eleventyConfig.addPassthroughCopy('src/robots.txt')
 
   eleventyConfig.addFilter("dateToRfc3339", (date) => {
     return date ? new Date(date).toISOString() : new Date().toISOString()

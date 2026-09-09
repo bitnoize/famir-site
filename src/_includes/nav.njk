@@ -1,0 +1,16 @@
+<nav>
+  <ul>
+    <li>
+      <strong>Fake Mirrors</strong>
+    </li>
+  </ul>
+  <ul>
+    {% for item in collections.all | eleventyNavigation %}
+    <li>
+      <a href="{{ item.url }}" {% if item.url == page.url %}aria-current="page" {% endif %}>
+        {{ item.title }}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>

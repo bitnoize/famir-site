@@ -1,0 +1,30 @@
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 2rem 0;
+}
+
+.logo-section figure {
+  margin: 0;
+  padding: 0;
+  width: 80%;
+  max-width: 800px;
+}
+
+.logo-section img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.logo-section figcaption {
+  /*
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  */
+  text-align: center;
+  color: var(--pico-muted-color);
+}
