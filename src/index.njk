@@ -1,39 +1,131 @@
 ---
-layout: base.njk
-title: Home
+layout: base
+title: 'Famir - Open Source Mirror Management System'
+description: 'Open source platform for creating and managing website mirrors with HTTP/HTTPS reverse proxy support'
 eleventyNavigation:
   key: Home
   order: 1
 ---
 
-{% include "icons.svg" %}
+<main class="home">
+  <img class="logo" src="/images/logo.png" alt="{{ site.name }}" loading="lazy" />
 
-<section class="logo-section">
-  <figure>
-    <img src="/images/logo.png" alt="Fake Mirrors" loading="eager" />
-  </figure>
-</section>
+  <div class="description">
+    <p>
+      <strong>Famir</strong>
+      is an open source platform for creating and managing website mirrors using
+      <strong>HTTP/HTTPS</strong>
+      protocols with
+      <strong>reverse proxy</strong>
+      technology.
+    </p>
+    <p>
+      Mirrors are deployed on their own domains with complete configuration for both mirror and donor sites. Choose between
+      <strong>transparent</strong>
+      mirrors for direct traffic or
+      <strong>landing</strong>
+      mirrors protected by secret access links (lures).
+    </p>
+  </div>
 
-<section>
-  <p>An extensible toolset for creating and manage website mirrors using reverse proxying.</p>
-</section>
-
-<section>
-  <p>
-    <a href="https://github.com/bitnoize/famir" target="_blank" role="button">
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        style="display: inline-block; vertical-align: middle; margin-right: 4px"
-      >
-        <use href="#github" />
-      </svg>
+  <nav class="cta" aria-label="Project links">
+    <a
+      class="btn btn-github"
+      href="{{ site.social.github }}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       GitHub
     </a>
-    <a href="https://docs.fake-mirrors.net" target="_blank" role="button" class="secondary">
-      Documentation
-    </a>
-  </p>
-</section>
+    <a class="btn btn-docs" href="https://docs.fake-mirrors.net">Documentation</a>
+    <a class="btn btn-demo" href="/demo/">Live Demo</a>
+  </nav>
+</main>
+
+<style>
+  .home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    width: 80%;
+    height: auto;
+    margin-bottom: 2rem;
+  }
+
+  .description {
+    text-align: left;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+  }
+
+  .description p {
+    margin-bottom: 1rem;
+  }
+
+  .cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-github {
+    background: #24292e;
+    color: white;
+  }
+
+  .btn-docs {
+    background: #667eea;
+    color: white;
+  }
+
+  .btn-demo {
+    background: #f5576c;
+    color: white;
+  }
+
+  @media (max-width: 768px) {
+    .logo {
+      width: 90%;
+    }
+
+    .cta {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .btn {
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .logo {
+      width: 100%;
+    }
+  }
+</style>

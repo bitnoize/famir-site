@@ -10,7 +10,8 @@
     "clean": "rimraf dist"
   },
   "devDependencies": {
-    "prettier": "^3.8.2",
+    "prettier": "^3.9.6",
+    "prettier-plugin-nunjucks": "^0.2.0",
     "prettier-plugin-organize-imports": "^4.3.0",
     "rimraf": "^6.1.3"
   },

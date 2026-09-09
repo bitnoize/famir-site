@@ -14,6 +14,12 @@ export default (eleventyConfig) => {
   eleventyConfig.addPassthroughCopy('src/favicon.ico')
   eleventyConfig.addPassthroughCopy('src/robots.txt')
 
+  eleventyConfig.addShortcode("isProduction", () => {
+    return process.env.NODE_ENV === 'production'
+  })
+
+  eleventyConfig.addGlobalData("year", () => new Date().getFullYear())
+
   eleventyConfig.addFilter("dateToRfc3339", (date) => {
     return date ? new Date(date).toISOString() : new Date().toISOString()
   })

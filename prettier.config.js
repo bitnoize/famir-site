@@ -16,9 +16,10 @@ export default {
 
   overrides: [
     {
-      files: ['*.njk', '*.liquid'],
+      files: ['*.njk', '*.nunjucks', '*.nunj'],
       options: {
-        parser: 'html',
+        parser: 'nunjucks',
+        singleQuote: false,
         htmlWhitespaceSensitivity: 'ignore',
       },
     },
@@ -51,5 +52,8 @@ export default {
     },
   ],
 
-  plugins: ['prettier-plugin-organize-imports'],
+  plugins: [
+    'prettier-plugin-organize-imports',
+    'prettier-plugin-nunjucks',
+  ],
 }

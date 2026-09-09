@@ -1,16 +1,235 @@
-<nav>
-  <ul>
-    <li>
-      <strong>Fake Mirrors</strong>
-    </li>
-  </ul>
-  <ul>
-    {% for item in collections.all | eleventyNavigation %}
-    <li>
-      <a href="{{ item.url }}" {% if item.url == page.url %}aria-current="page" {% endif %}>
-        {{ item.title }}
-      </a>
-    </li>
+<nav class="nav-container" aria-label="Main navigation">
+  <div class="nav-brand">
+    <a href="/" aria-label="{{ site.name }} - Home">
+      <span class="nav-title">{{ site.name }}</span>
+    </a>
+  </div>
+
+  <button
+    id="nav-toggle"
+    class="nav-toggle"
+    aria-label="Toggle navigation menu"
+    aria-expanded="false"
+  >
+    <span class="hamburger"></span>
+  </button>
+
+  <ul id="nav-links" class="nav-links">
+    {% for entry in collections.all | eleventyNavigation %}
+      <li>
+        <a
+          href="{{ entry.url }}"
+          {% if entry.url == page.url %}
+            aria-current="page"
+          {% endif %}
+          class="nav-link"
+        >
+          <span aria-hidden="true">{{ entry.icon | default('•') }}</span>
+          {{ entry.title }}
+        </a>
+
+        {% if entry.children.length %}
+          <ul class="nav-submenu">
+            {% for child in entry.children %}
+              <li>
+                <a href="{{ child.url }}" {% if child.url == page.url %}aria-current="page"{% endif %}>{{ child.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </li>
     {% endfor %}
   </ul>
 </nav>
+
+<style>
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--muted-border-color);
+    position: relative;
+  }
+
+  .nav-brand a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+
+  .nav-title {
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links > li {
+    position: relative;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+
+  .nav-link:hover {
+    background: var(--muted-background-color);
+    color: var(--primary);
+  }
+
+  .nav-link[aria-current="page"] {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .nav-submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--background-color);
+    border: 1px solid var(--muted-border-color);
+    border-radius: 4px;
+    padding: 0.5rem;
+    min-width: 200px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    list-style: none;
+  }
+
+  .nav-submenu li {
+    margin: 0;
+  }
+
+  .nav-submenu a {
+    display: block;
+    padding: 0.5rem;
+    text-decoration: none;
+    color: var(--text-color);
+    border-radius: 4px;
+  }
+
+  .nav-submenu a:hover {
+    background: var(--muted-background-color);
+  }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-color);
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger::before,
+  .hamburger::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: var(--text-color);
+    transition: all 0.3s ease;
+  }
+
+  .hamburger::before {
+    top: -6px;
+  }
+
+  .hamburger::after {
+    bottom: -6px;
+  }
+
+  .nav-toggle[aria-expanded="true"] .hamburger {
+    background: transparent;
+  }
+
+  .nav-toggle[aria-expanded="true"] .hamburger::before {
+    transform: rotate(45deg);
+    top: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .hamburger::after {
+    transform: rotate(-45deg);
+    bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .nav-toggle {
+      display: block;
+    }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--background-color);
+      padding: 1rem;
+      border-bottom: 1px solid var(--muted-border-color);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      gap: 0.5rem;
+      z-index: 100;
+    }
+
+    .nav-links.open {
+      display: flex;
+    }
+
+    .nav-links > li {
+      width: 100%;
+    }
+
+    .nav-link {
+      width: 100%;
+      padding: 0.75rem 0.5rem;
+    }
+
+    .nav-submenu {
+      position: static;
+      border: none;
+      box-shadow: none;
+      padding-left: 1rem;
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggle = document.getElementById("nav-toggle")
+    const links = document.getElementById("nav-links")
+
+    if (toggle && links) {
+      toggle.addEventListener("click", function () {
+        const expanded = this.getAttribute("aria-expanded") === "true" ? false : true
+        this.setAttribute("aria-expanded", expanded)
+        links.classList.toggle("open")
+      })
+    }
+  })
+</script>

@@ -1,13 +1,65 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html
+  lang="{{ site.language | default('en') }}"
+  data-theme="{{ theme | default(site.theme.default) }}"
+>
   {% include "head.njk" %}
   <body>
-    <header class="container">{% include "nav.njk" %}</header>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <main class="container">{{ content | safe }}</main>
+    <header class="container" role="banner">{% include "nav.njk" %}</header>
 
-    <footer class="container">
-      <small>Overcoming the fragmentation of the once unified internet 😎</small>
+    <main id="main-content" class="container" role="main">{{ content | safe }}</main>
+
+    <footer class="container" role="contentinfo">
+      <div class="footer-content">
+        <small>&copy; {{ year }} Famir Team</small>
+        <small>Only for educational purposes and legitimate security research</small>
+      </div>
     </footer>
+
+    <style>
+      .skip-link {
+        position: absolute;
+        top: -100%;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0.5rem 1rem;
+        background: var(--primary);
+        color: white;
+        border-radius: 4px;
+        z-index: 1000;
+      }
+
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 2rem 0;
+        border-top: 1px solid var(--muted-border-color);
+      }
+
+      .footer-content a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .footer-content a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
   </body>
 </html>
