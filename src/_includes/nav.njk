@@ -1,7 +1,7 @@
 <nav class="nav-container" aria-label="Main navigation">
   <div class="nav-brand">
     <a href="/" aria-label="{{ site.name }} - Home">
-      <span class="nav-title">{{ site.name }}</span>
+      <span>{{ site.name }}</span>
     </a>
   </div>
 
@@ -57,11 +57,15 @@
     align-items: center;
     gap: 0.5rem;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--text-color);
+    transition: color 0.2s ease;
   }
 
-  .nav-title {
+  .nav-brand a:hover {
+    color: var(--primary);
   }
 
   .nav-links {
@@ -133,13 +137,19 @@
     border: none;
     cursor: pointer;
     padding: 0.5rem;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+  }
+
+  .nav-toggle:hover {
+    background: var(--muted-background-color);
   }
 
   .hamburger {
     display: block;
     width: 24px;
     height: 2px;
-    background: var(--text-color);
+    background: var(--primary, #000);
     position: relative;
     transition: all 0.3s ease;
   }
@@ -150,7 +160,7 @@
     position: absolute;
     width: 24px;
     height: 2px;
-    background: var(--text-color);
+    background: var(--primary, #000);
     transition: all 0.3s ease;
   }
 
@@ -177,8 +187,19 @@
   }
 
   @media (max-width: 768px) {
+    .nav-brand a {
+      font-size: 1.3rem;
+    }
+
     .nav-toggle {
       display: block;
+      background: var(--muted-background-color, #f0f0f0);
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .nav-toggle:hover {
+      background: var(--muted-border-color, #ddd);
     }
 
     .nav-links {

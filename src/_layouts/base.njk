@@ -5,36 +5,18 @@
 >
   {% include "head.njk" %}
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
     <header class="container" role="banner">{% include "nav.njk" %}</header>
 
     <main id="main-content" class="container" role="main">{{ content | safe }}</main>
 
     <footer class="container" role="contentinfo">
       <div class="footer-content">
-        <small>&copy; {{ year }} Famir Team</small>
-        <small>Only for educational purposes and legitimate security research</small>
+        <small>&copy; {{ globals.currentYear }} <a href="mailto:{{ site.author.email }}">{{ site.author.name }}</a></small>
+        <small>{{ site.disclaimer }}</small>
       </div>
     </footer>
 
     <style>
-      .skip-link {
-        position: absolute;
-        top: -100%;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 0.5rem 1rem;
-        background: var(--primary);
-        color: white;
-        border-radius: 4px;
-        z-index: 1000;
-      }
-
-      .skip-link:focus {
-        top: 1rem;
-      }
-
       .footer-content {
         display: flex;
         justify-content: space-between;

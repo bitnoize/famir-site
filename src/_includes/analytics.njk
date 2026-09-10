@@ -1,4 +1,4 @@
-{% if analytics.google.enabled %}
+{% if globals.isProduction and analytics.google.enabled %}
   <!-- Google tag (gtag.js) -->
   <script
     async

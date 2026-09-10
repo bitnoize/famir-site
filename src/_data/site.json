@@ -4,15 +4,16 @@
   "url": "https://fake-mirrors.net",
   "language": "en",
   "locale": "en_US",
+  "theme": {
+    "default": "dark"
+  },
   "author": {
-    "name": "Fake Mirrors Team",
+    "name": "Famir Team",
     "email": "fakemirrors@proton.me"
   },
+  "disclaimer": "Only for educational purposes and legitimate security research",
   "social": {
-    "github": "https://github.com/bitnoize/famir"
-  },
-  "theme": {
-    "default": "dark",
-    "light": false
+    "github": "https://github.com/bitnoize/famir",
+    "demo": "https://github.com/bitnoize/famir-demo"
   }
 }
