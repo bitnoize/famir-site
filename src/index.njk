@@ -1,45 +1,82 @@
 ---
 layout: base
-title: 'Famir - Open Source Mirror Management System'
-description: 'Open source platform for creating and managing website mirrors with HTTP/HTTPS reverse proxy support'
+title: Famir - Open Source HTTP mirrors management platform
 eleventyNavigation:
   key: Home
+  title: Home
   order: 1
+
+logo:
+  url: /images/logo.png
+
+presentation:
+  header: |
+    About the project
+
+  paragraphs:
+    - lead: What it is.
+      text: |
+        Fake Mirrors (Famir) is an open-source project made for security researchers.
+        Its job is to create and manage a network of mirror websites for existing HTTP sites.
+        It does this with a technique called reverse proxying: instead of copying a site,
+        it sits in front of it and serves its content through its own mirrors.
+
+    - lead: One backend, many mirrors.
+      text: |
+        A single Famir backend can drive hundreds of mirrors at once, and those mirrors
+        can belong to completely different donor sites. This means you do not need a separate
+        installation for every target — one control plane handles them all.
+
+    - lead: Dynamic by design.
+      text: |
+        Everything is configured at runtime. There is no need to restart or rebuild when
+        you add a mirror, change a route, or update a rule. Configuration lives in Redis
+        and S3-compatible storage, so changes take effect immediately.
+
+    - lead: Intercept and modify traffic.
+      text: |
+        Famir can intercept HTTP requests and responses as they pass through. You can
+        inspect them, rewrite them, or block them. This is the core feature that makes
+        the project interesting for security work — you get full visibility and control
+        over what flows between the client and the donor site.
+
+    - lead: Simple deployment.
+      text: |
+        New mirrors are deployed through the Caddy Admin API. Caddy handles TLS, routing,
+        and the actual proxying; Famir just tells it what to do. There is no complex
+        orchestration layer to maintain.
+
+    - lead: Built with familiar tools.
+      text: |
+        The project is written in Node.js and TypeScript. To run it you need a Caddy
+        web server, a Redis database, and access to any S3-compatible object storage.
+        Nothing exotic — all three are easy to host or find as managed services.
+
+    - lead: Manage everything from a REPL.
+      text: |
+        Instead of a web dashboard, Famir gives you a REPL — an interactive command-line
+        interface. From there you can create mirrors, list them, change rules, and check status.
+        It is fast, scriptable, and fits the workflow of people who live in a terminal.
+
+  footer: |
+    Only for educational purposes and legitimate security research.
+
 ---
 
 <main class="home">
-  <img class="logo" src="/images/logo.png" alt="{{ site.name }}" loading="lazy" />
+  <img class="logo" src="{{ logo.url }}" alt="{{ site.name }}" loading="lazy" />
 
-  <div class="description">
-    <p>
-      <strong>Famir</strong>
-      is an open source platform for creating and managing website mirrors using
-      <strong>HTTP/HTTPS</strong>
-      protocols with
-      <strong>reverse proxy</strong>
-      technology.
-    </p>
-    <p>
-      Mirrors are deployed on their own domains with complete configuration for both mirror and donor sites. Choose between
-      <strong>transparent</strong>
-      mirrors for direct traffic or
-      <strong>landing</strong>
-      mirrors protected by secret access links (lures).
-    </p>
-  </div>
+  <section class="presentation">
+    <article class="presentation-card">
+      <header>{{ presentation.header }}</header>
 
-  <nav class="cta" aria-label="Project links">
-    <a
-      class="btn btn-github"
-      href="{{ site.social.github }}"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      GitHub
-    </a>
-    <a class="btn btn-docs" href="https://docs.fake-mirrors.net">Documentation</a>
-    <a class="btn btn-demo" href="/demo/">Live Demo</a>
-  </nav>
+      {% for p in presentation.paragraphs %}
+        <p><strong>{{ p.lead }}</strong> {{ p.text }}</p>
+      {% endfor %}
+
+      <footer>{{ presentation.footer }}</footer>
+    </article>
+  </section>
 </main>
 
 <style>
@@ -49,77 +86,28 @@ eleventyNavigation:
     align-items: center;
     text-align: center;
     padding: 2rem 0;
-    max-width: 800px;
     margin: 0 auto;
   }
 
   .logo {
-    width: 80%;
+    width: 50%;
     height: auto;
     margin-bottom: 2rem;
   }
 
-  .description {
+  .presentation {
     text-align: left;
-    line-height: 1.8;
-    margin-bottom: 3rem;
-    font-size: 1.1rem;
   }
 
-  .description p {
-    margin-bottom: 1rem;
+  .presentation-card {
   }
 
-  .cta {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .btn {
-    padding: 0.75rem 1.5rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-  }
-
-  .btn {
-    padding: 0.75rem 1.5rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-  }
-
-  .btn-github {
-    background: #24292e;
-    color: white;
-  }
-
-  .btn-docs {
-    background: #667eea;
-    color: white;
-  }
-
-  .btn-demo {
-    background: #f5576c;
-    color: white;
+  .presentation-card p {
   }
 
   @media (max-width: 768px) {
     .logo {
-      width: 90%;
-    }
-
-    .cta {
-      flex-direction: column;
-      width: 100%;
-    }
-
-    .btn {
-      text-align: center;
+      width: 80%;
     }
   }
 

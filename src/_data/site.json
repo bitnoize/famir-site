@@ -1,6 +1,6 @@
 {
   "name": "Fake Mirrors",
-  "description": "Create and manage website mirrors",
+  "description": "Bla bla bla",
   "url": "https://fake-mirrors.net",
   "language": "en",
   "locale": "en_US",
@@ -11,9 +11,14 @@
     "name": "Famir Team",
     "email": "fakemirrors@proton.me"
   },
-  "disclaimer": "Only for educational purposes and legitimate security research",
-  "social": {
-    "github": "https://github.com/bitnoize/famir",
-    "demo": "https://github.com/bitnoize/famir-demo"
-  }
+  "externalLinks": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/bitnoize/famir"
+    },
+    {
+      "title": "NPM",
+      "url": "https://www.npmjs.com/org/famir"
+    }
+  ]
 }
