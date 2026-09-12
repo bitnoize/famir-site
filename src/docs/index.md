@@ -1,12 +1,12 @@
 ---
 title: Getting started
 description: Welcome to the Famir documentation.
-order: 0
+order: 1
 permalink: /docs/
 eleventyNavigation:
   key: Docs
   title: Documentation
-  order: 1
+  order: 2
 ---
 
 ## What is Famir?

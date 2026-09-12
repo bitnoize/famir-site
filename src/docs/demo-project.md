@@ -1,7 +1,7 @@
 ---
 title: Demo project
 description: Live demo project with real-world sites
-order: 1
+order: 2
 ---
 
 The fastest way to understand Famir is to read and run the demo project:
