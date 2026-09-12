@@ -4,9 +4,7 @@
   "url": "https://fake-mirrors.net",
   "language": "en",
   "locale": "en_US",
-  "theme": {
-    "default": "dark"
-  },
+  "theme": "dark",
   "author": {
     "name": "Famir Team",
     "email": "fakemirrors@proton.me"
@@ -19,6 +17,10 @@
     {
       "title": "NPM",
       "url": "https://www.npmjs.com/org/famir"
+    },
+    {
+      "title": "API",
+      "url": "https://docs.fake-mirrors.net"
     }
   ]
 }

@@ -1,50 +1,21 @@
-<!DOCTYPE html>
-<html
-  lang="{{ site.language | default('en') }}"
-  data-theme="{{ theme | default(site.theme.default) }}"
->
-  {% include "head.njk" %}
+<!doctype html>
+<html lang="{{ site.language }}" data-theme="{{ site.theme }}">
+  <head>{% include "head.njk" %}</head>
   <body>
-    <header class="container" role="banner">{% include "nav.njk" %}</header>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <main id="main-content" class="container" role="main">{{ content | safe }}</main>
+    {% include "nav.njk" %}
 
-    <footer class="container" role="contentinfo">
-      <div class="footer-content">
+    <main id="main" class="container">{{ content | safe }}</main>
+
+    <footer class="site-footer">
+      <div class="container">
         <small>
           &copy;
-          {{ globals.currentYear }}
+          {% year %}
           <a href="mailto:{{ site.author.email }}">{{ site.author.name }}</a>
         </small>
       </div>
     </footer>
-
-    <style>
-      .footer-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 1rem;
-        padding: 2rem 0;
-        border-top: 1px solid var(--muted-border-color);
-      }
-
-      .footer-content a {
-        color: var(--primary);
-        text-decoration: none;
-      }
-
-      .footer-content a:hover {
-        text-decoration: underline;
-      }
-
-      @media (max-width: 768px) {
-        .footer-content {
-          flex-direction: column;
-          text-align: center;
-        }
-      }
-    </style>
   </body>
 </html>

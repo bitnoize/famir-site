@@ -1,0 +1,5 @@
+{
+  "layout": "docs",
+  "tags": "docs",
+  "permalink": "/docs/{{ page.fileSlug }}/"
+}

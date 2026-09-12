@@ -1,0 +1,54 @@
+---
+layout: base
+---
+<div class="docs-layout container">
+  <aside class="docs-sidebar" aria-label="Documentation navigation">
+    <nav>
+      <h2 class="docs-sidebar__title">Documentation</h2>
+
+      <ul class="docs-menu">
+        {% for item in collections.docs | sort(attribute="data.order") %}
+          <li>
+            <a href="{{ item.url | url }}" {% if item.url == page.url %}aria-current="page"{% endif %}>{{ item.data.title }}</a>
+
+            {% if item.data.children and item.data.children.length %}
+              <ul class="docs-submenu">
+                {% for child in item.data.children %}
+                  <li>
+                    <a href="{{ child.url | url }}">{{ child.title }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </aside>
+
+  <article class="docs-content">
+    {% if title %}
+      <header class="docs-content__header">
+        <h1>{{ title }}</h1>
+        {% if description %}
+          <p class="docs-content__lead">
+            {{ description }}
+          </p>
+        {% endif %}
+      </header>
+    {% endif %}
+
+    {{ content | safe }}
+
+    {% if prevDoc or nextDoc %}
+      <nav class="docs-pager" aria-label="Pagination">
+        {% if prevDoc %}
+          <a href="{{ prevDoc.url | url }}" rel="prev">← {{ prevDoc.data.title }}</a>
+        {% endif %}
+        {% if nextDoc %}
+          <a href="{{ nextDoc.url | url }}" rel="next">{{ nextDoc.data.title }} →</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </article>
+</div>

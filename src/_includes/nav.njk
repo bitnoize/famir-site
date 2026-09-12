@@ -1,45 +1,69 @@
-<nav class="nav-container" aria-label="Main navigation">
-  <div class="nav-brand">
-    <a href="/" aria-label="{{ site.name }} - Home"><span>{{ site.name }}</span></a>
-  </div>
+<header class="site-header">
+  <nav class="nav-container container" aria-label="Main navigation">
+    <a class="nav-brand" href="{{ '/' | url }}" aria-label="{{ site.name }} — Home">
+      <span class="site-title">{{ site.name }}</span>
+    </a>
 
-  <ul id="nav-links" class="nav-links">
-    {% for entry in collections.all | eleventyNavigation %}
-      <li>
-        <a
-          href="{{ entry.url }}"
-          {% if entry.url == page.url %}
-            aria-current="page"
-          {% endif %}
-          class="nav-link"
-        >
-          <span aria-hidden="true">{{ entry.icon | default('•') }}</span>
-          {{ entry.title }}
-        </a>
+    {# --- Mobile drawer - #}
+    <details class="nav-drawer">
+      <summary class="nav-drawer__summary" aria-label="Toggle menu">
+        <span class="nav-drawer__icon" aria-hidden="true"></span>
+      </summary>
 
-        {% if entry.children.length %}
-          <ul class="nav-submenu">
-            {% for child in entry.children %}
-              <li>
-                <a href="{{ child.url }}" {% if child.url == page.url %}aria-current="page"{% endif %}>{{ child.title }}</a>
-              </li>
-            {% endfor %}
-          </ul>
+      <ul class="nav-drawer__list">
+        {% for entry in collections.all | eleventyNavigation %}
+          <li>
+            <a class="nav-link" href="{{ entry.url | url }}" {% if page.url | isActiveUrl(entry.url) %}aria-current="page"{% endif %}>{{ entry.title }}</a>
+
+            {% if entry.children.length %}
+              <ul class="nav-submenu">
+                {% for child in entry.children %}
+                  <li>
+                    <a href="{{ child.url | url }}" {% if page.url | isActiveUrl(child.url) %}aria-current="page"{% endif %}>{{ child.title }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+
+        {% if site.externalLinks.length %}
+          <li class="nav-separator" aria-hidden="true"></li>
+          {% for l in site.externalLinks %}
+            <li>
+              <a class="nav-link nav-link--external" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.title }}</a>
+            </li>
+          {% endfor %}
         {% endif %}
-      </li>
-    {% endfor %}
+      </ul>
+    </details>
 
-    {% for l in site.externalLinks %}
-      <li>
-        <a class="nav-link" href="{{ l.url }}" target="_blank">
-          <span aria-hidden="true">{{ l.icon | default('•') }}</span>
-          {{ l.title }}
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
-</nav>
+    {# --- Desktop menu - #}
+    <ul class="nav-links">
+      {% for entry in collections.all | eleventyNavigation %}
+        <li>
+          <a class="nav-link" href="{{ entry.url | url }}" {% if page.url | isActiveUrl(entry.url) %}aria-current="page"{% endif %}>{{ entry.title }}</a>
 
-<style></style>
+          {% if entry.children.length %}
+            <ul class="nav-submenu">
+              {% for child in entry.children %}
+                <li>
+                  <a href="{{ child.url | url }}" {% if page.url | isActiveUrl(child.url) %}aria-current="page"{% endif %}>{{ child.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
 
-<script></script>
+      {% if site.externalLinks.length %}
+        <li class="nav-separator" aria-hidden="true"></li>
+        {% for l in site.externalLinks %}
+          <li>
+            <a class="nav-link nav-link--external" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.title }}</a>
+          </li>
+        {% endfor %}
+      {% endif %}
+    </ul>
+  </nav>
+</header>
