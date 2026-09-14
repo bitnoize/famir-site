@@ -6,7 +6,7 @@ export default (eleventyConfig) => {
   eleventyConfig.addPlugin(eleventyNavigationPlugin)
 
   eleventyConfig.addPassthroughCopy({
-    'node_modules/@anyblades/blades/css/blades.css': 'styles/blades.css'
+    'node_modules/@anyblades/blades/css/blades.min.css': 'styles/blades.css'
   })
 
   eleventyConfig.addPassthroughCopy('src/styles')
