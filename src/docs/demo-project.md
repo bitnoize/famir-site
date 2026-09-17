@@ -70,19 +70,19 @@ how the mirror maps to them, and which controllers apply.
 Arbitrary request/response mirroring. Transparent reverse proxy, streaming responses, endpoint
 capture, spec customization.
 
-Live demo: https://httpbin.fake-mirrors.net
+> Live demo: https://httpbin.fake-mirrors.net
 
 ### ja3.zone
 
-Transparent mirror of a fingerprinting service (JA3, JA4, PeetPrint, Akamai).
+Mirror of a fingerprinting service (JA3, JA4, PeetPrint, Akamai).
 
-Live demo: https://ja3zone.fake-mirrors.net
+> Live demo: https://ja3zone.fake-mirrors.net/test
 
 ### browserleaks.com
 
-Transparent mirror of a browser security and privacy test suite.
+Mirror of a browser security and privacy test suite.
 
-Live demo: https://browserleaks.fake-mirrors.net
+> Live demo: https://browserleaks.fake-mirrors.net/test
 
 ### news.ycombinator.com
 
@@ -90,4 +90,4 @@ A realistic site with authentication: site title rewrite, credential and session
 S3, Google reCAPTCHA v2 bypass, closed access via secret lure links, and logout blocking to preserve
 captured sessions.
 
-Live demo: https://hackernews.fake-mirrors.net/foo-bar-baz
+> Live demo: https://hackernews.fake-mirrors.net/test
