@@ -2,22 +2,13 @@
   "name": "famir-site",
   "type": "module",
   "version": "0.0.1",
-  "description": "Fake-mirrors site",
+  "description": "Famir static site",
   "scripts": {
-    "format": "prettier -w src",
-    "build": "eleventy",
-    "start": "eleventy --serve --port 3000",
-    "clean": "rimraf dist"
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
   },
   "devDependencies": {
-    "prettier": "^3.9.6",
-    "prettier-plugin-nunjucks": "^0.2.1",
-    "prettier-plugin-organize-imports": "^4.3.0",
-    "rimraf": "^6.1.3"
-  },
-  "dependencies": {
-    "@11ty/eleventy": "^3.1.5",
-    "@11ty/eleventy-navigation": "^1.0.5",
-    "@anyblades/blades": "^3.0.0"
+    "vitepress": "^1.6.4"
   }
 }
