@@ -9,43 +9,93 @@ export default defineConfig({
   locales: {
     root: {
       label: 'English',
-      lang: 'en'
+      lang: 'en',
+      themeConfig: {
+        nav: [
+          {
+            text: 'Home',
+            link: '/'
+          },
+          {
+            text: 'Documentation',
+            link: '/docs/getting-started',
+            activeMatch: '/docs/',
+          },
+          {
+            text: 'Team',
+            link: '/team',
+          }
+        ],
+
+        sidebar: {
+          '/docs/': [
+            {
+              text: 'Documentation',
+              items: [
+                {
+                  text: 'Getting started',
+                  link: '/docs/getting-started'
+                },
+              ]
+            },
+          ],
+        },
+      }
     },
 
     ru: {
       label: 'Русский',
-      lang: 'ru'
+      lang: 'ru',
+      themeConfig: {
+        nav: [
+          {
+            text: 'Главная',
+            link: '/ru/'
+          },
+          {
+            text: 'Документация',
+            link: '/ru/docs/getting-started',
+            activeMatch: '/ru/docs/',
+          },
+          {
+            text: 'Команда',
+            link: '/ru/team',
+          }
+        ],
+
+        sidebar: {
+          '/ru/docs/': [
+            {
+              text: 'Документация',
+              items: [
+                {
+                  text: 'Начало работы',
+                  link: '/ru/docs/getting-started'
+                },
+              ]
+            },
+          ],
+        },
+      }
     },
   },
 
   themeConfig: {
-    nav: [
-      { text: 'Home', link: '/' },
-      //{ text: 'Examples', link: '/markdown-examples' }
-    ],
-
-    sidebar: [
-      /*
-      {
-        text: 'Examples',
-        items: [
-          { text: 'Markdown Examples', link: '/markdown-examples' },
-          { text: 'Runtime API Examples', link: '/api-examples' }
-        ]
-      }
-      */
-    ],
-
     socialLinks: [
       {
         icon: 'github',
         link: 'https://github.com/bitnoize/famir'
+      },
+      {
+        icon: 'typescript',
+        link: 'https://docs.fake-mirrors.net'
+      },
+      {
+        icon: 'npm',
+        link: 'https://www.npmjs.com/org/famir'
       }
     ],
 
-    footer: {
-      message: 'Released under the Apache-2.0 License.',
-      copyright: '© 2026 Fake Mirrors',
-    },
+    footer: {},
   }
 })

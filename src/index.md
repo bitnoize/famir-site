@@ -2,23 +2,42 @@
 layout: home
 
 hero:
-  name: "Fake Mirrors"
-  text: "Build a mirror for any website"
-  tagline: My great project tagline
+  name: Fake Mirrors
+  text: Manage mirrors for any websites
+  image:
+    light: /logo-light.svg?v=1
+    dark: /logo-dark.svg?v=1
+    alt: Famir logo
+  tagline: >
+    Fake Mirrors (Famir) is an open-source platform for managing mirrors
+    of any websites, built on a dynamic reverse proxy that is extensible
+    via a chain of middleware.
   actions:
     - theme: brand
-      text: Markdown Examples
-      link: /markdown-examples
+      text: Quickstart
+      link: /docs/getting-started
     - theme: alt
-      text: API Examples
-      link: /api-examples
+      text: GitHub
+      link: https://github.com/bitnoize/famir
+    - theme: alt
+      text: TypeDoc
+      link: https://docs.fake-mirrors.net
+    - theme: alt
+      text: NPM
+      link: https://www.npmjs.com/org/famir
 
 features:
-  - title: Feature A
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - title: Feature B
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - title: Feature C
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
----
+  - title: Simple stack
+    details: >
+      Uses Node.js (Typescript) runtime, Redis as a database, S3 object storage,
+      and any edge server like Caddy or Angie.
 
+  - title: Easy deploy
+    details: >
+      All necessary assets and modules are integrated during the project build process,
+      ensuring straightforward deployment and maintenance.
+
+  - title: REPL console
+    details: >
+      A convenient console for managing the state of mirrors and collecting statistics.
+---

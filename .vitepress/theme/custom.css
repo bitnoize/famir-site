@@ -1,0 +1,14 @@
+.VPHero .VPImage {
+  width: 100%;
+  height: auto;
+}
+
+.VPHero .text {
+  font-size: 1.75rem;
+  line-height: 1.5;
+}
+
+.VPHero .tagline {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
