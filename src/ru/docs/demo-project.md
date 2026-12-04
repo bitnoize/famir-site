@@ -5,53 +5,48 @@ title: Demo project
 
 # Demo project
 
-Демонстрационный проект [Famir](https://github.com/bitnoize/famir) показывает, как собрать
+Демонстрационный [проект](https://github.com/bitnoize/famir-demo) показывает, как собрать
 конфигурацию платформы, подключить tenant hooks и запустить основные приложения. Его можно
 использовать как пример структуры или как основу для собственного проекта.
 
 ## Структура проекта
 
-Demo project - отдельное Node.js-приложение на TypeScript. В нём конфигурация инфраструктуры, код
-приложений и статические файлы разделены по каталогам:
+Demo project - репозиторий в котором код приложений, конфигурация сторонних компонентов и статичные
+файлы разделены по каталогам:
 
-```text
+```txt
 famir-demo/
-├── assets/
-│   ├── actions/          # статические ресурсы actions-app
-│   ├── console/          # YAML-пресеты и ресурсы console-app
-│   └── reverse/          # HTML и другие ресурсы reverse-app
-├── config/               # конфигурация окружения
-├── src/
-│   ├── actions/          # настройка и запуск actions-app
-│   ├── console/          # настройка и запуск console-app
-│   └── reverse/          # настройка reverse-app и tenant hooks
-├── generate-assets.js    # генерация TypeScript-модулей со статическими файлами
+├── assets/                 # статические ресурсы для приложений
+├── third-party/            # примеры конфигураций для сторонних компонентов
+├── logs/                   # логи для последующей обработки
+├── src/                    # TypeScript-код приложений
+├── build-assets.js         # генерация исходников со статическими файлами
 ├── package.json
 └── tsconfig.json
 ```
 
 В `src` находятся TypeScript-код и точки запуска приложений. В `assets` размещаются статические
-файлы. Каталог `config` содержит примеры файлов настройки окружения и сопутствующей инфраструктуры.
+файлы. Каталог `third-party` содержит примеры файлов настройки сторонних компонентов.
 
 ## Статические ассеты
 
 Ассеты - это статичные файлы, необходимые приложениям во время работы: например, YAML-пресеты,
 HTML-страницы, текстовые файлы и иконки.
 
-Перед компиляцией скрипт `generate-assets.js` читает содержимое каталогов `assets/console`,
+Перед компиляцией скрипт `build-assets.js` читает содержимое каталогов `assets/console`,
 `assets/reverse` и `assets/actions` и генерирует TypeScript-модули:
 
-```text
-assets/console  → src/console/assets.ts
-assets/reverse  → src/reverse/assets.ts
-assets/actions  → src/actions/assets.ts
+```txt
+assets/console  -> src/console/assets.ts
+assets/reverse  -> src/reverse/assets.ts
+assets/actions  -> src/actions/assets.ts
 ```
 
 Скрипт запускается на этапе `prebuild`. Содержимое файлов включается в сгенерированный код, а затем
 попадает в сборку приложения. Поэтому ассеты доступны приложению из его встроенного реестра, а не
 должны читаться из исходного каталога `assets` при каждом запросе.
 
-Чтобы добавить или изменить ассет, отредактируйте исходный файл в соответствующем `assets/` каталоге
+Чтобы добавить или изменить ассет, отредактируйте исходный файл в соответствующем `assets/<app>` каталоге
 и пересоберите проект.
 
 ## Приложения
@@ -65,20 +60,20 @@ assets/actions  → src/actions/assets.ts
 CLI-приложение или как сетевое приложение.
 
 Модуль `main.ts` регистрирует контроллеры и сервисы для системных функций и сущностей Famir:
-campaign, proxy, target, redirector, lure, session и message. Loaders подключают необходимые
-зависимости, включая конфигурацию, логирование и database.
+campaign, proxy, target, redirector, lure, session и message. Загрузчики подключают необходимые
+зависимости, включая конфигурацию, логирование и базу данных.
 
 YAML-пресеты находятся в `assets/console`. При сборке их содержимое включается в ассеты
 `console-app`. Это позволяет загружать пресеты через приложение управления, не обращаясь к исходным
 YAML-файлам во время работы.
 
-```text
+```txt
 src/console/
 ├── loaders/
 │   ├── cli.ts            # запуск CLI-варианта
 │   └── net.ts            # запуск сетевого варианта
 ├── assets.ts             # генерируется из assets/console
-├── main.ts               # регистрация controllers и services
+├── main.ts               # регистрация контроллеров и сервисов
 └── preload.ts            # предварительная настройка процесса
 
 assets/console/
@@ -89,10 +84,10 @@ assets/console/
 ### `reverse-app`
 
 `reverse-app` принимает и обрабатывает HTTP-трафик, направленный через внешний edge-server. Его
-loader подключает HTTP-сервер, HTTP-клиент, database, очередь задач и другие необходимые
+загрузчик подключает HTTP-сервер, HTTP-клиент, базу данных, очередь задач и другие необходимые
 инфраструктурные компоненты.
 
-`main.ts` собирает контроллеры reverse pipeline и регистрирует TypeScript tenant hooks. Hooks
+`main.ts` собирает контроллеры в reverse pipeline и регистрирует tenant hooks. Hooks
 находятся в `src/reverse/tenants` и подключаются к reverse-приложению через tenant switch.
 Конкретный hook может применяться к соответствующему tenant и target.
 
@@ -100,13 +95,13 @@ HTML-страницы и другие статические ресурсы дл
 В demo project ресурсы могут быть сгруппированы по сайтам или назначению. Во время сборки они
 включаются в сгенерированный `src/reverse/assets.ts`.
 
-```text
+```txt
 src/reverse/
 ├── loaders/
 │   └── std.ts            # настройка и запуск reverse-app
 ├── tenants/
 │   ├── index.ts          # экспорт tenant hooks
-│   └── *.ts              # TypeScript hooks отдельных tenant
+│   └── *.ts              # hooks отдельных tenant
 ├── assets.ts             # генерируется из assets/reverse
 ├── main.ts               # композиция контроллеров и tenant switch
 └── preload.ts            # предварительная настройка процесса
@@ -130,7 +125,7 @@ Loader регистрирует database, object storage, producer/consumer-ко
 запускает приложение. Каталог `assets/actions` предназначен для статических файлов этого приложения;
 если они используются, то также включаются в сборку.
 
-```text
+```txt
 src/actions/
 ├── loaders/
 │   └── std.ts            # настройка и запуск actions-app
@@ -207,16 +202,10 @@ cp pm2.config.cjs.example pm2.config.cjs
 pm2 start pm2.config.cjs
 ```
 
-Проверить состояние процессов и просмотреть логи можно командами:
-
-```sh
-pm2 status
-pm2 logs
-```
-
 Для управления процессами используйте стандартные команды PM2, например:
 
 ```sh
+pm2 status
 pm2 restart all
 pm2 stop all
 ```
@@ -227,13 +216,11 @@ pm2 stop all
 
 По умолчанию demo project записывает логи в каталог `logs/`, раздельно по приложениям:
 
-```text
+```txt
 logs/
 ├── console/
 ├── reverse/
 └── actions/
 ```
 
-Путь к каталогу логов можно изменить переменной окружения `LOGGER_BASE_PATH`. Если она не задана,
-используется `./logs`. Файлы логов ротируются ежедневно; в конфигурации demo project сохраняются
-последние семь файлов.
+Путь к каталогу логов можно изменить переменной окружения `LOGGER_BASE_PATH`.
