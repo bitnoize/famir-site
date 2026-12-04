@@ -36,6 +36,10 @@ export default defineConfig({
                   text: 'Getting started',
                   link: '/docs/getting-started'
                 },
+                {
+                  text: 'Demo project',
+                  link: '/docs/demo-project'
+                },
               ]
             },
           ],
@@ -71,6 +75,10 @@ export default defineConfig({
                 {
                   text: 'Начало работы',
                   link: '/ru/docs/getting-started'
+                },
+                {
+                  text: 'Demo project',
+                  link: '/ru/docs/demo-project'
                 },
               ]
             },

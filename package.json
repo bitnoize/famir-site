@@ -4,11 +4,13 @@
   "version": "0.0.1",
   "description": "Famir static site",
   "scripts": {
+    "format": "prettier -w src README.md",
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview"
   },
   "devDependencies": {
+    "prettier": "^3.10.1",
     "vitepress": "^1.6.4"
   }
 }

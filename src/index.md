@@ -9,9 +9,8 @@ hero:
     dark: /logo-dark.svg?v=1
     alt: Famir logo
   tagline: >
-    Fake Mirrors (Famir) is an open-source platform for managing mirrors
-    of any websites, built on a dynamic reverse proxy that is extensible
-    via a chain of middleware.
+    Fake Mirrors (Famir) is an open-source platform for managing mirrors of any websites, built on a
+    dynamic reverse proxy that is extensible via a chain of middleware.
   actions:
     - theme: brand
       text: Quickstart
@@ -29,13 +28,13 @@ hero:
 features:
   - title: Simple stack
     details: >
-      Uses Node.js (Typescript) runtime, Redis as a database, S3 object storage,
-      and any edge server like Caddy or Angie.
+      Uses Node.js (Typescript) runtime, Redis as a database, S3 object storage, and any edge server
+      like Caddy or Angie.
 
   - title: Easy deploy
     details: >
-      All necessary assets and modules are integrated during the project build process,
-      ensuring straightforward deployment and maintenance.
+      All necessary assets and modules are integrated during the project build process, ensuring
+      straightforward deployment and maintenance.
 
   - title: REPL console
     details: >
