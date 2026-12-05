@@ -1,135 +1,131 @@
 ---
 layout: doc
-title: Getting started
+title: Getting Started
 ---
 
-## What Famir is
+# Getting Started
 
-**Famir (Fake Mirrors)** is a Node.js platform for creating and managing multi-tenant reverse
-proxies with dynamic configuration.
+## What Is Famir
 
-The platform is intended for authorized security research: studying web application behavior,
-analyzing HTTP interactions, and testing protection mechanisms in a controlled environment.
+**Famir (Fake Mirrors)** is a Node.js platform for creating multi-tenant reverse proxy servers with
+dynamic configuration.
 
-Famir allows traffic to be received through mirror domains, directed to the corresponding donor
-sites, and request and response processing to be configured. A separate template project is
-available for demonstration and familiarization with the configuration:
-[bitnoize/famir-demo](https://github.com/bitnoize/famir-demo).
+The platform is intended for **authorized security research**, including the analysis of web
+application behavior, HTTP interactions, and security mechanisms in a controlled environment.
+
+Famir receives traffic through mirror domains, forwards it to the corresponding donor websites, and
+allows request and response processing to be customized. A separate
+[famir-demo](https://github.com/bitnoize/famir-demo) project is available as a demonstration and
+starting point.
 
 ## Campaign and tenant model
 
-The main unit of Famir configuration is a `campaign`. A single campaign combines the settings of an
-individual scenario and the entities associated with it: `target`, `proxy`, `redirector`, `lure`,
-`session` and `message`.
+The main Famir configuration unit is a `campaign`. One campaign combines the settings of an
+individual scenario and its related entities: `proxy`, `target`, `redirector`, `lure`, `session`,
+and `message`.
 
-A single Famir backend can serve a large number of independent campaigns. Each may have its own
-mirror domains, targets, session parameters, and processing rules. Thus, several independent
-scenarios can operate simultaneously on one platform while remaining separately configured.
+One backend can serve a large number of independent campaigns. Each campaign can have its own mirror
+domains, targets, session parameters, and processing rules. As a result, several isolated scenarios
+can run simultaneously on the same platform.
 
-For campaigns with custom behavior, separate tenants are used. TypeScript hooks can be connected to
-a tenant and applied to one or more specific `target`s.
+Separate tenants are used for campaigns with custom behavior. TypeScript hooks can be attached to a
+tenant and applied to one or more specific `target` entities.
 
 ## Customization
 
-Famir supports two complementary ways of configuration.
+Famir supports two complementary configuration approaches.
 
 ### YAML presets
 
-YAML presets define the configuration of a campaign and targets declaratively. They are intended for
-parameters and rules that are convenient to describe as data and reuse between scenarios.
+YAML presets define campaign and target configuration declaratively. They are designed for
+parameters and rules that can be described as data and reused across scenarios.
 
-Presets allow the settings of a specific scenario to be separated from the platform code.
+Presets keep scenario-specific configuration separate from platform code.
 
-### TypeScript hooks in a tenant
+### TypeScript hooks in tenants
 
-TypeScript hooks contain custom processing logic for a specific tenant and can be bound to specific
-`target`s.
+TypeScript hooks implement custom processing logic for a specific tenant and can be associated with
+selected `target` entities.
 
-Processing in Famir is organized as a middleware chain, where individual stages are performed by the
-corresponding controllers. A hook is called after its controller has executed - that is, after the
-corresponding stage of the chain. This allows target-specific logic to be added at the desired point
-of processing without replacing the platform's general logic.
+HTTP request processing is organized as a middleware chain, with each stage performed by a
+corresponding controller. A hook is invoked after its associated controller—that is, after the
+corresponding middleware stage. This makes it possible to add target-specific logic at a particular
+processing stage without replacing the platform's general processing logic.
 
-YAML presets and hooks solve different tasks: presets define configuration, while hooks define
+YAML presets and hooks serve different purposes: presets define configuration, while hooks implement
 programmable behavior.
 
-## Traffic flow
+## Request flow
 
-Famir operates behind an external edge server. Incoming traffic is first received by the edge
-server, then directed to one of the Famir backend instances.
+Famir runs behind an external edge server. Incoming traffic is first accepted by the edge server and
+then forwarded to one of the Famir backend instances.
 
-The general request path looks like this:
+The general request flow is as follows:
 
-1. **The client accesses the mirror domain.**
-2. **The edge server accepts the connection.** It can terminate TLS, apply routing rules, and
-   balance requests between Famir instances.
-3. **The edge server passes the request to Famir.** To preserve the original request parameters, it
-   passes the original host and protocol via `X-Forwarded-Host` and `X-Forwarded-Proto`.
-4. **Famir determines the campaign and target**, corresponding to the mirror domain and starts
-   processing in the middleware chain.
-5. **Controllers perform the processing stages.** After the corresponding controller, the TypeScript
-   hook bound to that stage is launched, if it is configured for the tenant and target.
-6. **Famir forwards the request to the donor site** taking into account the target configuration and
-   the available outbound proxy.
-7. **The received response is processed by Famir** and returned to the client through the edge
-   server.
+1. **The client connects to a mirror domain.**
+2. **The edge server accepts the connection.** It may terminate TLS, apply routing rules, and
+   balance requests across Famir instances.
+3. **The edge server forwards the request to Famir.** It sends the original host and protocol
+   through `X-Forwarded-Host` and `X-Forwarded-Proto`.
+4. **Famir identifies the campaign and target** matching the mirror domain and starts processing the
+   request through the middleware chain.
+5. **Controllers execute the processing stages.** After the corresponding controller finishes, its
+   associated TypeScript hook is invoked when configured for the tenant and target.
+6. **Famir forwards the request to the donor website** according to the target configuration and the
+   available outgoing proxy.
+7. **Famir processes the returned response** and sends it to the client through the edge server.
 
 The edge server is an external component in front of Famir, not part of the backend reverse proxy.
-It is responsible for receiving traffic and balancing; Famir is responsible for campaign routing and
+It accepts traffic and performs load balancing, while Famir handles campaign routing and
 application-level request and response processing.
 
-The `X-Forwarded-Host` and `X-Forwarded-Proto` headers must be set or verified by a trusted edge
-server. Values of these headers coming directly from the client should not be relied upon without
-verification.
+The `X-Forwarded-Host` and `X-Forwarded-Proto` headers should be set or validated by a trusted edge
+server. Values received directly from clients should not be trusted without validation.
 
-## Connection types
+## Supported connection types
 
-Famir supports several types of HTTP interactions:
+Famir supports several types of HTTP interaction:
 
-- **Regular HTTP requests and responses** - processing requests with full reading and transmission
-  of the body.
-- **WebSocket** - switching an HTTP connection to WebSocket; the capability is determined by the
-  target configuration.
-- **Stream upload** - streaming transmission of the request body, for example when uploading large
-  data.
-- **Stream download** - streaming transmission of the response body, suitable for large files and
-  other voluminous data.
+- **Standard HTTP requests and responses** — processing of requests with complete request and
+  response body handling.
+- **WebSocket** — upgrading an HTTP connection to WebSocket when enabled by the target
+  configuration.
+- **Stream upload** — streaming request bodies, for example for large uploads.
+- **Stream download** — streaming response bodies for large files and other high-volume data.
 
-Streaming modes allow large bodies to be transmitted in parts without loading them entirely into
-memory. The actual connection behavior depends on the target configuration and the capabilities of
-the edge server used.
+Streaming modes transfer large bodies incrementally without loading them entirely into memory.
+Actual behavior depends on the target configuration and the capabilities of the edge server.
 
-## Scaling
+## Scalability
 
-Famir consists of separate applications and infrastructure components. This allows multiple backend
-instances to be run behind an edge server and incoming requests to be distributed among them.
+Famir consists of separate applications and infrastructure components. This makes it possible to run
+several backend instances behind an edge server and distribute incoming requests among them.
 
-Campaigns are independent configuration units: a large number of campaigns can be served by a single
-backend, and the backend instances themselves can be scaled horizontally as load grows. Background
-workers are also separated from HTTP traffic processing and can scale independently.
+Campaigns are independent configuration units: a single backend can serve many campaigns, while
+backend instances can be scaled horizontally as traffic grows. Background workers are also separated
+from HTTP traffic processing and can be scaled independently.
 
-The actual scaling limits depend on server resources, network bandwidth, edge server settings,
+Actual scaling limits depend on server resources, network capacity, edge-server configuration,
 Redis, and object storage.
 
 ## Infrastructure and technology stack
 
-The following are used to deploy Famir:
+A Famir deployment uses:
 
-- **Node.js** - the runtime environment for backend applications;
-- **Edge-server / web server with load balancing** - located in front of Famir, accepts incoming
-  connections, and distributes requests between backend instances;
-- **Redis** - storage of operational data and infrastructure for background processing queues;
-- **MinIO or S3-compatible object storage** - for file data;
-- **libcurl and build tools** - system dependencies for the `node-libcurl` outbound HTTP client;
-- **DNS, domains, and TLS certificates** - for the availability of mirror domains and secure
-  connections.
+- **Node.js** — runtime for backend applications;
+- **An edge server and load balancer** — accepts incoming connections and distributes requests
+  across Famir backend instances;
+- **Redis** — stores operational data and provides infrastructure for background job queues;
+- **MinIO or S3-compatible object storage** — stores file data;
+- **libcurl and build tools** — system dependencies for the outgoing `node-libcurl` HTTP client;
+- **DNS, domains, and TLS certificates** — make mirror domains available over secure connections.
 
-Common solutions such as **Nginx, Caddy, Traefik or Angie** can be used as the edge server. The
-choice depends on the infrastructure and requirements for TLS, load balancing, and routing. The edge
-server must pass correct values of `X-Forwarded-Host` and `X-Forwarded-Proto` to Famir.
+Suitable edge servers include **Nginx, Caddy, Traefik, Angie**, and other similar solutions. The
+choice depends on infrastructure and TLS, load-balancing, and routing requirements. The edge server
+should forward valid `X-Forwarded-Host` and `X-Forwarded-Proto` values to Famir.
 
-For background tasks, queues based on **BullMQ** running through Redis are used. Their workers can
-be launched separately from the Famir instances that process incoming HTTP traffic.
+Background jobs use **BullMQ** with Redis. Workers can run separately from Famir instances that
+handle incoming HTTP traffic.
 
-Detailed parameters and instructions for launching the components will be covered in the following
-sections of the documentation.
+Additional configuration details and component startup instructions are covered in the following
+documentation sections.

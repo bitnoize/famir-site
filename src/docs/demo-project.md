@@ -1,46 +1,41 @@
 ---
 layout: doc
-title: Demo project
+title: Demo Project
 ---
 
-# Demo project
+# Demo Project
 
-The [Famir](https://github.com/bitnoize/famir) demo project shows how to assemble a platform
-configuration, connect tenant hooks, and launch the main applications. It can be used as an example
-structure or as a basis for your own project.
+The demonstration [project](https://github.com/bitnoize/famir-demo) shows how to configure the
+platform, connect tenant hooks, and start the main applications. It can be used as a project
+structure example or as the basis for your own deployment.
 
-## Project structure
+## Project Structure
 
-The demo project is a separate Node.js application in TypeScript. In it, infrastructure
-configuration, application code, and static files are separated into directories:
+The demo project is a repository in which application code, static assets, and third-party component
+configuration examples are organized in separate directories:
 
 ```text
 famir-demo/
-├── assets/
-│   ├── actions/          # static resources of actions-app
-│   ├── console/          # YAML-presets and resources of console-app
-│   └── reverse/          # HTML and other resources of reverse-app
-├── config/               # environment configuration
-├── src/
-│   ├── actions/          # setup and launch of actions-app
-│   ├── console/          # setup and launch of console-app
-│   └── reverse/          # setup of reverse-app and tenant hooks
-├── generate-assets.js    # generation of TypeScript modules with static files
+├── assets/                 # static application resources
+├── third-party/            # third-party component configuration examples
+├── logs/                   # log files
+├── src/                    # TypeScript application code
+├── build-assets.js         # generated source files for static assets
 ├── package.json
 └── tsconfig.json
 ```
 
-The `src` directory contains TypeScript code and application entry points. The `assets` directory
-holds static files. The `config` directory contains examples of environment configuration files and
-related infrastructure.
+The `src` directory contains the TypeScript code and application entry points. The `assets`
+directory contains static files. The `third-party` directory contains external infrastructure
+configuration examples.
 
 ## Static assets
 
-Assets are static files that applications need during operation: for example, YAML presets, HTML
-pages, text files, and icons.
+Assets are static files required by applications at runtime, including YAML presets, HTML pages,
+text files, and icons.
 
-Before compilation, the `generate-assets.js` script reads the contents of the `assets/console`,
-`assets/reverse`, and `assets/actions` directories and generates TypeScript modules:
+Before compilation, `build-assets.js` reads the contents of `assets/console`, `assets/reverse`, and
+`assets/actions`, then generates TypeScript modules:
 
 ```text
 assets/console  → src/console/assets.ts
@@ -48,40 +43,55 @@ assets/reverse  → src/reverse/assets.ts
 assets/actions  → src/actions/assets.ts
 ```
 
-The script runs during the `prebuild` stage. The contents of the files are included in the generated
-code and then end up in the application build. Therefore, assets are available to the application
-from its built-in registry and do not need to be read from the source `assets` directory on every
-request.
+The script runs during the `prebuild` phase. Its output is included in the application build, so
+applications access assets through an embedded registry rather than reading files directly from the
+`assets` directory at runtime.
 
-To add or change an asset, edit the source file in the corresponding `assets/` directory and rebuild
-the project.
+To add or modify an `asset`, edit the source file in `assets/<app>` and rebuild the project.
+
+## Third-party component configuration
+
+The `third-party` directory contains configuration examples for components used with Famir:
+
+```text
+third-party/
+├── caddy/                  # Caddy configuration examples
+├── gost/                   # gost proxy manager configuration
+└── hosts-local             # example hosts file for local YAML presets
+```
+
+Files under `third-party` are not embedded in applications as static assets. They are configuration
+examples for external components that can be adapted to a specific environment.
+
+`hosts-local` demonstrates how to map local mirror domains to the test environment. If needed,
+entries from this example can be added to the system `/etc/hosts` file.
 
 ## Applications
 
-The project configures three Famir applications. Each has its own directory in `src`, a separate
-composition module, and a loader for connecting infrastructure and managing startup.
+The project contains three Famir applications. Each application has a directory under `src`, a
+composition module, and a loader that connects infrastructure dependencies and manages startup.
 
 ### `console-app`
 
-`console-app` provides an interface for managing the platform. In the demo project, it can run as a
+`console-app` provides the platform administration interface. In the demo project, it can run as a
 CLI application or as a network application.
 
-The `main.ts` module registers controllers and services for Famir system functions and entities:
-campaign, proxy, target, redirector, lure, session, and message. Loaders connect the necessary
-dependencies, including configuration, logging, and database.
+The `main.ts` module registers controllers and services for system functions and Famir entities such
+as campaign, proxy, target, redirector, lure, session, and message. Loaders connect required
+dependencies, including configuration, logging, and the database.
 
 YAML presets are located in `assets/console`. During the build, their contents are included in the
-`console-app` assets. This allows presets to be loaded through the management application without
-accessing the source YAML files at runtime.
+`console-app` assets. This allows the application to load presets without reading the original YAML
+files at runtime.
 
 ```text
 src/console/
 ├── loaders/
-│   ├── cli.ts            # launch of the CLI variant
-│   └── net.ts            # launch of the network variant
+│   ├── cli.ts            # CLI variant startup
+│   └── net.ts            # network variant startup
 ├── assets.ts             # generated from assets/console
-├── main.ts               # registration of controllers and services
-└── preload.ts            # preliminary process setup
+├── main.ts               # controller and service registration
+└── preload.ts            # process initialization
 
 assets/console/
 ├── *.yaml                # YAML presets
@@ -90,144 +100,176 @@ assets/console/
 
 ### `reverse-app`
 
-`reverse-app` receives and processes HTTP traffic directed through an external edge server. Its
-loader connects the HTTP server, HTTP client, database, task queue, and other necessary
-infrastructure components.
+`reverse-app` accepts and processes HTTP traffic forwarded by the external edge server. Its loader
+connects the HTTP server and client, database, task queue, and other required infrastructure
+components.
 
-`main.ts` assembles the reverse pipeline controllers and registers TypeScript tenant hooks. Hooks
-are located in `src/reverse/tenants` and are connected to the reverse application via a tenant
-switch. A specific hook can be applied to the corresponding tenant and target.
+The `main.ts` module composes the reverse-processing controllers and registers tenant hooks. Hooks
+are located in `src/reverse/tenants` and connected to the reverse application through a tenant
+switch. A hook can apply to the corresponding tenant and target.
 
-HTML pages and other static resources for the reverse application are located in `assets/reverse`.
-In the demo project, resources can be grouped by site or purpose. During the build, they are
-included in the generated `src/reverse/assets.ts`.
+HTML pages and other static resources for the reverse application are stored in `assets/reverse`. In
+the demo project, resources can be grouped by website or purpose. During the build, they are
+included in generated `src/reverse/assets.ts`.
 
 ```text
 src/reverse/
 ├── loaders/
-│   └── std.ts            # setup and launch of reverse-app
+│   └── std.ts            # reverse-app startup
 ├── tenants/
-│   ├── index.ts          # export of tenant hooks
-│   └── *.ts              # TypeScript hooks of individual tenants
+│   ├── index.ts          # tenant hook exports
+│   └── *.ts              # individual tenant hooks
 ├── assets.ts             # generated from assets/reverse
-├── main.ts               # composition of controllers and tenant switch
-└── preload.ts            # preliminary process setup
+├── main.ts               # controller and tenant switch composition
+└── preload.ts            # process initialization
 
 assets/reverse/
-├── <tenant>/             # resources of individual sites or tenants
-└── *.html, *.txt, *.ico  # common static files
+├── <tenant>/             # resources for an individual website or tenant
+└── *.html, *.txt, *.ico  # shared static files
 ```
 
-YAML presets configure the campaign and targets, while hooks define additional programmable
-behavior. Static HTML and other files are separate assets of the reverse application; they do not
-replace hook code.
+YAML presets configure campaigns and targets, while hooks implement additional programmable
+behavior. Static HTML and other files are separate `reverse-app` assets and do not replace hook
+code.
 
 ### `actions-app`
 
-`actions-app` is designed for background job processing. In the demo project, the application
-connects workers that receive jobs from BullMQ queues. In particular, analysis and webhook workers
-are configured.
+`actions-app` performs background task processing. In the demo project, it runs workers that consume
+jobs from BullMQ queues, including analysis and webhook workers.
 
-The loader registers the database, object storage, producer/consumer components, and workers, and
-then launches the application. The `assets/actions` directory is intended for static files of this
-application; if they are used, they are also included in the build.
+The loader registers database, object storage, producer and consumer components, and workers before
+starting the application. The `assets/actions` directory stores static files for this application.
 
 ```text
 src/actions/
 ├── loaders/
-│   └── std.ts            # setup and launch of actions-app
+│   └── std.ts            # actions-app startup
 ├── assets.ts             # generated from assets/actions
-├── main.ts               # registration of controllers and services
-└── preload.ts            # preliminary process setup
+├── main.ts               # controller and service registration
+└── preload.ts            # process initialization
 
 assets/actions/
-└── ...                   # static resources, if needed
+└── ...                   # static resources
 ```
 
-## Build and launch
+## Build and run
 
 ### Preparation
 
-Install dependencies, create a local environment file, and configure it for your infrastructure:
+Install dependencies and create a local environment file:
 
 ```sh
 npm install
 cp .env.example .env
 ```
 
-Before launching, check the settings in `.env`, including connections to Redis and object storage.
-After preparing the configuration, build the project:
+Configure `.env` for your infrastructure, including Redis and object storage connection settings.
+Then build the project:
 
 ```sh
 npm run build
 ```
 
-The `build` command first runs the generation of TypeScript modules with static assets, then
-compiles TypeScript into the `dist/` directory.
+The `build` command first generates TypeScript modules containing static assets and then compiles
+TypeScript into the `dist/` directory.
 
-### Launching via npm run
+### Running with `npm run`
 
-Each application can be launched separately:
+Each application can be started separately:
 
 ```sh
 # Reverse proxy
 npm run start:reverse-std
 
-# Console as CLI
+# Console CLI
 npm run start:console-cli
 
-# Console as a network application
+# Console network application
 npm run start:console-net
 
-# Background workers and job processing
+# Background workers and task processing
 npm run start:actions-std
 ```
 
-The CLI variant of console is intended for interactive execution of management commands. The network
-variant launches console as a separate application. `reverse-app` serves incoming traffic, while
-`actions-app` performs background tasks.
+The `console-app` CLI variant is intended for interactive administration commands. The network
+variant runs console as a separate application. `reverse-app` handles incoming traffic, while
+`actions-app` executes background tasks.
 
-To run multiple applications in production, a process manager such as PM2 is typically used.
+### Running with PM2
 
-### Launching via PM2
-
-Create a PM2 configuration based on the example and edit it if necessary:
+Create a PM2 configuration from the example:
 
 ```sh
 cp pm2.config.cjs.example pm2.config.cjs
 ```
 
-The example configures the launch of three applications:
+The example configures three applications:
 
-- `console` - network mode of console-app;
-- `reverse` - reverse-app;
-- `actions` - actions-app.
+- `console` — network mode of `console-app`;
+- `reverse` — `reverse-app`;
+- `actions` — `actions-app`.
 
-Launch the applications:
+Start the applications:
 
 ```sh
 pm2 start pm2.config.cjs
 ```
 
-You can check process status and view logs with the following commands:
+Check process status and view logs with:
 
 ```sh
 pm2 status
 pm2 logs
 ```
 
-To manage processes, use standard PM2 commands, for example:
+Standard PM2 commands can be used to manage processes:
 
 ```sh
 pm2 restart all
 pm2 stop all
 ```
 
-The PM2 configuration uses `.env` and separate preload modules for the applications.
+The PM2 configuration uses `.env` and separate preload modules for each application.
+
+### Building the Docker image
+
+Build the Docker image from the repository root:
+
+```sh
+docker build -t famir-demo:latest .
+```
+
+The Dockerfile installs the required system dependencies, builds the project, and creates a
+production image containing the applications and runtime dependencies.
+
+### Running with Docker Compose
+
+After building the image, start the services:
+
+```sh
+docker compose up -d
+```
+
+The Compose configuration starts the Famir applications and supporting infrastructure, including
+Redis, object storage, and the edge server. Before startup, review the Compose file and adjust
+environment variables, domains, ports, and component configuration paths for your environment.
+
+Check service status and inspect output with:
+
+```sh
+docker compose ps
+docker compose logs -f
+```
+
+Stop the services with:
+
+```sh
+docker compose down
+```
 
 ### Logs
 
-By default, the demo project writes logs to the `logs/` directory, separately by application:
+By default, the demo project writes logs to the `logs/` directory, organized by application:
 
 ```text
 logs/
@@ -236,6 +278,7 @@ logs/
 └── actions/
 ```
 
-The path to the logs directory can be changed with the `LOGGER_BASE_PATH` environment variable. If
-it is not set, `./logs` is used. Log files are rotated daily; the demo project configuration retains
-the last seven files.
+The `log` directory can be changed with the `LOGGER_BASE_PATH` environment variable.
+
+When running with Docker, logs are stored inside the containers. Configure a Docker volume or bind
+mount for the log directory if logs need to survive container removal or recreation.
