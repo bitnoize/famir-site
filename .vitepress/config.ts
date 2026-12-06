@@ -7,14 +7,13 @@ export default defineConfig({
   srcDir: 'src',
 
   head: [
-    ['script', { async: '', src: 'https://www.googletagmanager.com/gtag/js?id=G-Q1L8X586HE' }],
+    ['script', { async: '', src: 'https://www.googletagmanager.com/gtm.js?id=GTM-KGMKC8RZ' }],
     [
       'script',
       {},
       `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'TAG_ID');`,
+gtag('js', new Date());`,
     ],
   ],
 
