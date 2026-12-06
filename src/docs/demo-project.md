@@ -156,10 +156,15 @@ assets/actions/
 
 ### Preparation
 
-Install dependencies and create a local environment file:
+Install dependencies:
 
 ```sh
 npm install
+```
+
+Create a local environment file:
+
+```sh
 cp .env.example .env
 ```
 
@@ -178,22 +183,22 @@ TypeScript into the `dist/` directory.
 Each application can be started separately:
 
 ```sh
-# Reverse proxy
+# Reverse proxy application
 npm run start:reverse-std
 
-# Console CLI
+# Console Cli application
 npm run start:console-cli
 
-# Console network application
+# Console Net application
 npm run start:console-net
 
 # Background workers and task processing
 npm run start:actions-std
 ```
 
-The `console-app` CLI variant is intended for interactive administration commands. The network
-variant runs console as a separate application. `reverse-app` handles incoming traffic, while
-`actions-app` executes background tasks.
+The `console-app` `Cli` variant is intended for interactive administration commands. The `Net`
+variant runs console as a TCP server. `reverse-app` handles incoming traffic, while `actions-app`
+executes background tasks.
 
 ### Running with PM2
 
@@ -205,7 +210,7 @@ cp pm2.config.cjs.example pm2.config.cjs
 
 The example configures three applications:
 
-- `console` — network mode of `console-app`;
+- `console` — `Net` variant of `console-app`;
 - `reverse` — `reverse-app`;
 - `actions` — `actions-app`.
 

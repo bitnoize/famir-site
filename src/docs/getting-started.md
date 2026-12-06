@@ -7,8 +7,8 @@ title: Getting Started
 
 ## What Is Famir
 
-**Famir (Fake Mirrors)** is a Node.js platform for creating multi-tenant reverse proxy servers with
-dynamic configuration.
+**Famir (Fake Mirrors)** is an open-source platform for creating a multi-tenant reverse proxy
+servers with dynamic configuration.
 
 The platform is intended for **authorized security research**, including the analysis of web
 application behavior, HTTP interactions, and security mechanisms in a controlled environment.

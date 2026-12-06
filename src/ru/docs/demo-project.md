@@ -164,6 +164,12 @@ npm install
 cp .env.example .env
 ```
 
+Создайте локальный файл окружения:
+
+```sh
+cp .env.example .env
+```
+
 Настройте `.env` для своей инфраструктуры, включая параметры подключения к Redis и объектному
 хранилищу. Затем соберите проект:
 
@@ -179,22 +185,22 @@ npm run build
 Каждое приложение можно запускать отдельно:
 
 ```sh
-# Reverse proxy
+# Reverse proxy приложение
 npm run start:reverse-std
 
-# Console как CLI
+# Console Cli приложение
 npm run start:console-cli
 
-# Console как сетевое приложение
+# Console Net приложение
 npm run start:console-net
 
 # Фоновые workers и обработка заданий
 npm run start:actions-std
 ```
 
-CLI-вариант `console-app` предназначен для интерактивного запуска команд управления. Сетевой вариант
-запускает console как отдельное приложение. `reverse-app` обслуживает входящий трафик, а
-`actions-app` выполняет фоновые задачи.
+`Cli` вариант `console-app` предназначен для интерактивного запуска команд управления. `Net` вариант
+запускает console как TCP сервер. `reverse-app` обслуживает входящий трафик, а `actions-app`
+выполняет фоновые задачи.
 
 ### Запуск через PM2
 
@@ -206,7 +212,7 @@ cp pm2.config.cjs.example pm2.config.cjs
 
 В примере настроен запуск трех приложений:
 
-- `console` — сетевой режим `console-app`;
+- `console` — `Net` вариант `console-app`;
 - `reverse` — `reverse-app`;
 - `actions` — `actions-app`.
 
@@ -223,7 +229,7 @@ pm2 status
 pm2 logs
 ```
 
-Для управления процессами используйте стандартные команды PM2, например:
+Для управления процессами используйте стандартные команды PM2:
 
 ```sh
 pm2 restart all

@@ -1,10 +1,14 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: "Fake Mirrors",
-  description: "Build a mirror for any website",
+  title: 'Fake Mirrors',
+  description: 'Multi-tenant reverse proxy with dynamic configuration',
 
   srcDir: 'src',
+
+  sitemap: {
+    hostname: 'https://fake-mirrors.ru',
+  },
 
   locales: {
     root: {
@@ -14,7 +18,7 @@ export default defineConfig({
         nav: [
           {
             text: 'Home',
-            link: '/'
+            link: '/',
           },
           {
             text: 'Documentation',
@@ -24,7 +28,7 @@ export default defineConfig({
           {
             text: 'Team',
             link: '/team',
-          }
+          },
         ],
 
         sidebar: {
@@ -34,17 +38,28 @@ export default defineConfig({
               items: [
                 {
                   text: 'Getting started',
-                  link: '/docs/getting-started'
+                  link: '/docs/getting-started',
                 },
                 {
                   text: 'Demo project',
-                  link: '/docs/demo-project'
+                  link: '/docs/demo-project',
                 },
-              ]
+                /*
+                {
+                  text: 'Applications',
+                  items: [
+                    {
+                      text: 'Console',
+                      link: '/docs/use-console-app',
+                    },
+                  ],
+                },
+                */
+              ],
             },
           ],
         },
-      }
+      },
     },
 
     ru: {
@@ -54,7 +69,7 @@ export default defineConfig({
         nav: [
           {
             text: 'Главная',
-            link: '/ru/'
+            link: '/ru/',
           },
           {
             text: 'Документация',
@@ -64,7 +79,7 @@ export default defineConfig({
           {
             text: 'Команда',
             link: '/ru/team',
-          }
+          },
         ],
 
         sidebar: {
@@ -74,17 +89,28 @@ export default defineConfig({
               items: [
                 {
                   text: 'Начало работы',
-                  link: '/ru/docs/getting-started'
+                  link: '/ru/docs/getting-started',
                 },
                 {
-                  text: 'Demo project',
-                  link: '/ru/docs/demo-project'
+                  text: 'Демо проект',
+                  link: '/ru/docs/demo-project',
                 },
-              ]
+                /*
+                {
+                  text: 'Приложения',
+                  items: [
+                    {
+                      text: 'Консоль',
+                      link: '/docs/use-console-app',
+                    },
+                  ],
+                },
+                */
+              ],
             },
           ],
         },
-      }
+      },
     },
   },
 
@@ -92,18 +118,18 @@ export default defineConfig({
     socialLinks: [
       {
         icon: 'github',
-        link: 'https://github.com/bitnoize/famir'
+        link: 'https://github.com/bitnoize/famir',
       },
       {
         icon: 'typescript',
-        link: 'https://docs.fake-mirrors.net'
+        link: 'https://docs.fake-mirrors.ru',
       },
       {
         icon: 'npm',
-        link: 'https://www.npmjs.com/org/famir'
-      }
+        link: 'https://www.npmjs.com/org/famir',
+      },
     ],
 
     footer: {},
-  }
+  },
 })
