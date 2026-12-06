@@ -9,8 +9,8 @@ hero:
     dark: /logo-dark.svg?v=1
     alt: Famir logo
   tagline: >
-    Fake Mirrors (Famir) — это платформа с открытым исходным кодом для управления зеркалами любых
-    веб-сайтов, построенная на динамическом реверс-прокси, расширяемом через цепочку middleware.
+    Famir (Fake Mirrors) — платформа с открытым исходным кодом для создания multi-tenant
+    reverse-proxy серверов с динамической конфигурацией.
   actions:
     - theme: brand
       text: Быстрый старт
@@ -20,7 +20,7 @@ hero:
       link: https://github.com/bitnoize/famir
     - theme: alt
       text: TypeDoc
-      link: https://docs.fake-mirrors.net
+      link: https://docs.fake-mirrors.ru
     - theme: alt
       text: NPM
       link: https://www.npmjs.com/org/famir
