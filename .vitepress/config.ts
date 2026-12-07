@@ -39,8 +39,8 @@ gtag('js', new Date());`,
             activeMatch: '/docs/',
           },
           {
-            text: 'Team',
-            link: '/team',
+            text: 'Legal information',
+            link: '/legal-info',
           },
         ],
 
@@ -90,8 +90,8 @@ gtag('js', new Date());`,
             activeMatch: '/ru/docs/',
           },
           {
-            text: 'Команда',
-            link: '/ru/team',
+            text: 'Правовая информация',
+            link: '/ru/legal-info',
           },
         ],
 
